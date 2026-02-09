@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Chidalu ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      font-family: 'Dancing Script', cursive;
+
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("https://images.unsplash.com/photo-1518199266791-5375a83190b7");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 35px 25px;
+      border-radius: 25px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      color: #ff3f6c;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #555;
+      font-weight: normal;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+        position: relative;
+    }
+
+
+    button {
+      padding: 14px 30px;
+      font-size: 16px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #yesBtn {
+      background: #ff3f6c;
+      color: white;
+      box-shadow: 0 10px 25px rgba(255,63,108,0.45);
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #333;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .popup-content {
+      background: #f05075;
+      color: white;
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 420px;
+      animation: pop 0.6s ease;
+    }
+    .popup-content h2, 
+    .popup-content p, 
+    .popup-content strong {
+        color: white; /* ensures all text inside stays white */
+    }
+
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .hearts {
+      font-size: 36px;
+      margin-bottom: 15px;
+      animation: float 2s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+        100% { transform: scale(1); }
+    }
+
+#yesBtn.pulsing {
+  animation: pulse 0.8s infinite;
+}
+
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  color: rgb(247, 3, 84);
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <div class="card">
+    <h1>Chidalu Enemuo Lilian ❤️</h1>
+    <h2>WILL YOU BE MY VALENTINE!???</h2>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 😍</button>
+      <button id="noBtn">NO 🙄</button>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <div class="hearts">💖💘💖</div>
+      <h2>My heart will always be yours 🥰</h2>
+       <p id="typewriter"></p>
+      <p><strong>Happy Valentine’s Day, my love 💐</strong></p>
+    </div>
+  </div>
+
+  <script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const popup = document.getElementById("popup");
+  const music = document.getElementById("bgMusic");
+
+  let yesScale = 1;
+
+ function escapeNo() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+
+    // Detect if mobile (screen width <= 768px)
+    const isMobile = vw <= 768;
+
+    // Distance settings
+    const minDistance = isMobile ? 150 : 100; // farther on mobile
+    const maxX = isMobile ? 300 : vw / 2 - btnW - 20;
+    const maxY = isMobile ? 220 : vh / 2 - btnH - 20;
+
+    const x = Math.random() * (maxX - minDistance) + minDistance;
+    const y = Math.random() * (maxY - minDistance) + minDistance;
+
+    const dirX = Math.random() < 0.5 ? -1 : 1;
+    const dirY = Math.random() < 0.5 ? -1 : 1;
+
+    noBtn.style.transform = `translate(${x * dirX}px, ${y * dirY}px)`;
+
+    // Grow YES button slightly and pulse
+    yesScale = Math.min(yesScale + 0.08, 1.6);
+    yesBtn.style.transform = `scale(${yesScale})`;
+    yesBtn.classList.add("pulsing");
+}
+
+
+  noBtn.addEventListener("mouseover", escapeNo);
+  noBtn.addEventListener("click", escapeNo);
+  noBtn.addEventListener("touchstart", escapeNo);
+
+  
+
+  yesBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+    music.play();
+    launchConfetti();
+    startHearts();
+    startTyping();
+    yesBtn.classList.remove("pulsing");
+  });
+
+  // Floating hearts generator
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  }
+
+  // Confetti
+  function launchConfetti() {
+    for (let i = 0; i < 40; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.background =
+        ["#ff3f6c", "#ffc371", "#ff9a9e"][Math.floor(Math.random() * 3)];
+      confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 3000);
+    }
+  }
+  yesBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+    music.play();
+    launchConfetti();
+    startHearts();
+    startTyping();
+  });
+
+const message = `Choosing you is my favorite decision every single day. 
+Thank you for being my love, my peace, and my happiness. ❤️`;
+
+
+  let index = 0;
+
+function startTyping() {
+  const el = document.getElementById("typewriter");
+  el.textContent = "";
+  index = 0;
+
+  const interval = setInterval(() => {
+    if (index < message.length) {
+      el.textContent += message[index];
+      index++;
+    } else {
+      clearInterval(interval); // stop once done
+    }
+  }, 45);
+}
+
+</script>
+
+
+</body>
+</html>
